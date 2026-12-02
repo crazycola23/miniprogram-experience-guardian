@@ -5,7 +5,7 @@ description: 微信原生小程序和 uni-app 的 mp-weixin 端体验守卫。�
 
 # 微信小程序体验守卫
 
-实现时按当前用户的任务选择信息和操作。评审时，布局偏好可作建议；认定缺陷须写清受影响的用户、触发条件与后果。涉及筛选或操作入口，查[平台规则 M-A2、M-A4](references/mini-invariants.md)。新建或润色任务页时，默认让导航标题后直接出现记录或操作；新增文字先查[文案出现的时机（M-A5）](references/mini-invariants.md#任务页文案)。
+实现时按当前用户的任务选择信息和操作。评审时，布局偏好可作建议；认定缺陷须写清受影响的用户、触发条件与后果。涉及筛选、浮层操作，查[平台规则 M-A2、M-A4](references/mini-invariants.md)；同组按钮、分段切换和双操作空态，查[成组操作 M-A6](references/mini-invariants.md#成组操作)。新建或润色任务页时，默认让导航标题后直接出现记录或操作；新增文字先查[文案出现的时机（M-A5）](references/mini-invariants.md#任务页文案)。
 
 按[目标路由](references/guardian-routing.md)确认受改动影响的包和构建目标。命中微信小程序时使用 `MINIPROGRAM`；按源代码选[微信原生 WX_NATIVE](references/adapter-wx-native.md) 或 [uni-app UNIAPP](references/adapter-uniapp.md)。同仓的独立 Web 应用单独判定。
 
