@@ -9,6 +9,8 @@ description: 微信原生小程序和 uni-app 的 mp-weixin 端体验守卫。�
 
 相邻入口与主操作看[平台规则](references/mini-invariants.md) M-C5，慢请求和页面闪动看 M-B1、M-B4，误操作看 M-D4。筛选与浮层看 M-A2、M-A4，同组按钮看[成组操作](references/mini-invariants.md#成组操作)。新建或润色任务页时，默认让导航标题后直接出现记录或操作。新增文字先查[文案出现的时机](references/mini-invariants.md#任务页文案)。评审时，布局偏好可作建议。认定缺陷须写清受影响的用户、触发条件与后果。
 
+用户说「都改」或「完全复用某处」时，按[同类入口与指定参照](references/mini-invariants.md#同类入口与指定参照)确定范围与实现。反馈「看起来能点」时，沿画面里的操作提示检查点击位置和等待反馈。
+
 按[目标路由](references/guardian-routing.md)确认受改动影响的包和构建目标。命中微信小程序时使用 `MINIPROGRAM`；按源代码选[微信原生 WX_NATIVE](references/adapter-wx-native.md) 或 [uni-app UNIAPP](references/adapter-uniapp.md)。同仓的独立 Web 应用单独判定。
 
 - **普通实现**　只把[平台规则](references/mini-invariants.md)中与本次改动相关的约束用于设计和代码，沿用任务原有交付格式。
