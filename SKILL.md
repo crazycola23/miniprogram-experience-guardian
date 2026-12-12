@@ -1,21 +1,23 @@
 ---
 name: miniprogram-experience-guardian
-description: 微信原生小程序和 uni-app 的 mp-weixin 端体验守卫。沿用户操作检查入口分工、加载与返回、滑动掉帧、等待期间的操作和误触恢复，兼顾安全区、权限及页面栈。uni-app 的 H5 交给 Web 守卫。
+description: 微信原生小程序和 uni-app mp-weixin 的设计、开发与体验评审。新建、重设计、界面润色或调整视觉层级时默认应用项目品牌、首屏构图和触控反馈规范，兼顾加载、返回、性能、安全区、权限与误触恢复。用户只说「全量审查」也按全部小程序规则逐项输出清单。H5 交给 Web 守卫。
 ---
 
 # 微信小程序体验守卫
 
+先按[目标路由](references/guardian-routing.md)确认应用包和构建目标。微信小程序使用 `MINIPROGRAM`，按源码选[微信原生 WX_NATIVE](references/adapter-wx-native.md) 或 [uni-app UNIAPP](references/adapter-uniapp.md)。uni-app H5 和独立 Web 应用交给 Web 守卫。
+
 改入口或按钮时，沿用户的操作前后各看一步。核对用户从哪里来、看到按钮时预期的结果，以及点击后实际到了哪页或写入了什么。需要等待或可能点错时，再查等待中还能做什么、事后从哪里恢复。局部问题在本次实现范围内修。若解决问题需要调整尚未约定的页面分工或业务规则，给出具体绕路或误操作的例子，让用户决定。
 
-相邻入口与主操作看[平台规则](references/mini-invariants.md) M-C5，慢请求和页面闪动看 M-B1、M-B4，误操作看 M-D4。筛选与浮层看 M-A2、M-A4，同组按钮看[成组操作](references/mini-invariants.md#成组操作)。新建或润色任务页时，默认让导航标题后直接出现记录或操作。新增文字先查[文案出现的时机](references/mini-invariants.md#任务页文案)。评审时，布局偏好可作建议。认定缺陷须写清受影响的用户、触发条件与后果。
+相邻入口与主操作看[平台规则](references/mini-invariants.md) M-C5，慢请求和页面闪动看 M-B1、M-B4，误操作看 M-D4。筛选与浮层看 M-A2、M-A4，同组按钮看[成组操作](references/mini-invariants.md#成组操作)。新增文字先查[文案出现的时机](references/mini-invariants.md#任务页文案)。评审时，布局偏好可作建议。认定缺陷须写清受影响的用户、触发条件与后果。
 
 用户说「都改」或「完全复用某处」时，按[同类入口与指定参照](references/mini-invariants.md#同类入口与指定参照)确定范围与实现。反馈「看起来能点」时，沿画面里的操作提示检查点击位置和等待反馈。
 
-按[目标路由](references/guardian-routing.md)确认受改动影响的包和构建目标。命中微信小程序时使用 `MINIPROGRAM`；按源代码选[微信原生 WX_NATIVE](references/adapter-wx-native.md) 或 [uni-app UNIAPP](references/adapter-uniapp.md)。同仓的独立 Web 应用单独判定。
+**全量审查**　用户在小程序体验任务中只说「全量审查」即触发[逐项答复](references/guardian-contract.md#逐项答复)，无需点名或另要清单。默认覆盖目标应用全部入口，限定包、角色、页面或流程时只查指定范围。按[小程序规则表](references/mini-invariants.md)原顺序逐条检查并输出清单和结论，每个包和目标分开交付。默认只读静态审查，「全量」本身不授权实测或改代码。
 
-只有用户在本次任务中同时点名使用本守卫（如 `$miniprogram-experience-guardian` 或「用小程序体验守卫」），并明确要求「给我检查清单」「按规则逐项回复」等逐条结果时，才按[逐项答复](references/guardian-contract.md#逐项答复)交付。仅点名或要求全局扫描时按原任务格式答复；全局决定检查范围。项目约定或自动选用本技能时，静默应用相关规则。
+点名使用本守卫并明确要求清单或逐条结果时也按上述协议交付。仅点名、常规评审或仅要求全局扫描时沿用任务原格式。
 
-- **普通实现**　只把[平台规则](references/mini-invariants.md)中与本次改动相关的约束用于设计和代码，沿用任务原有交付格式。
+- **普通实现**　新建页面、重设计、润色界面或日常开发涉及视觉层级时，默认先读并静默应用[视觉设计品质](references/visual-craft.md)，无需点名。品牌或服务首页可用特色构图承载主操作，高频任务页在导航后直接呈现待办、筛选或操作。按改动选用[平台规则](references/mini-invariants.md)，沿用原交付格式。仅改文字或修局部缺陷时保持原范围。
 - **常规代码评审**　沿用调用方已有格式。使用 Matt 双轴时，仓库规范归 Standards，工单承诺和差异额外改变的行为归 Spec。有改前、改后及用户影响证据，而两轴均无明文依据的，在 Standards 标为“已证实的体验回归”，写清影响。两轴各有依据时引用同一定位，分别写结论。
 - **点名体验评审**　默认只读静态审查。沿受影响的用户操作追到源码分支和可观察后果，按[共同报告协议](references/guardian-contract.md)记录证据，向用户报告主要发现、影响和未验部分。用户要求修复时实施。
 

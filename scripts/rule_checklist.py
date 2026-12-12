@@ -7,7 +7,12 @@ import sys
 from pathlib import Path
 
 
-CATALOG = Path(__file__).resolve().parents[1] / "references" / "mini-invariants.md"
+try:
+    ROOT = Path(__file__).resolve().parents[1]
+except PermissionError:
+    # Windows may allow reads but deny handle resolution in a read-only install.
+    ROOT = Path(__file__).absolute().parents[1]
+CATALOG = ROOT / "references" / "mini-invariants.md"
 TARGET = "MINIPROGRAM"
 STATUS = {
     "PASS": "通过",
