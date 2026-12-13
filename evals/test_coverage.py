@@ -48,6 +48,24 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(result, verdict, output)
         return output
 
+    def test_catalog_matches_report_schema(self):
+        path = checklist.ROOT / "references" / "guardian-report.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        key = "webRule" if checklist.TARGET == "WEB" else "miniRule"
+        self.assertEqual(schema["$defs"][key]["enum"], self.rules)
+
+    def test_findability_needs_evidence_for_the_selected_flow(self):
+        flow = next(item for item in self.plan["items"] if item["id"] == "flow.open")
+        rule = "W-A6" if checklist.TARGET == "WEB" else "M-A9"
+        flow["rules"].append(rule)
+        probe = rule + "." + flow["id"]
+        result = self.check()
+        self.assertIn(probe, result)
+        self.assertIn("流程 0/1", result)
+        self.report["evidence"].append(dict(probeId=probe, kind="STATIC", required=True,
+                                            status="PASS", detail="List:12 Each link names its record"))
+        self.check("PASS")
+
     def test_complete_and_catalog_order(self):
         result = self.check("PASS", pages={"home", "orders"})
         self.assertIn("页面 2/2", result)
